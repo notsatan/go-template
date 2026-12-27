@@ -36,9 +36,9 @@ help: Makefile
 ## `local-setup`: Setup development environment locally
 local-setup:
 	echo "  >  Ensuring directory is a git repository"
-	git init &> /dev/null
+	git init > /dev/null
 	echo "  >  Installing pre-commit"
-	pip install --upgrade pre-commit &> /dev/null
+	pip install pre-commit==4.7.0 > /dev/null
 	pre-commit install
 {%- endif +%}
 
