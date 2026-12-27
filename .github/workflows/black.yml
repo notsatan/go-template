@@ -18,4 +18,4 @@ jobs:
           python-version: '3.13'
       - uses: psf/black@stable
         with:
-          version: '23.12.1'
+          version: '26.12.0'
