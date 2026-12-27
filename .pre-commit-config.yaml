@@ -24,7 +24,7 @@ repos:
         args: ['--maxkb=10240', '--enforce-all']
 
   - repo: https://github.com/jumanjihouse/pre-commit-hooks
-    rev: 2.1.5
+    rev: 3.0.0
     hooks:
       - id: git-check     # check for git conflict markers and whitespace errors - uses git internally
 
