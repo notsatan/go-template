@@ -158,7 +158,7 @@ def print_final_instructions():
         $ make test
 
     7) Upload initial code to git:
-        $ git add -a
+        $ git add --all
         $ git commit -m "Initial commit!"
         $ git remote add origin https://{{ cookiecutter.go_module_path.strip('/') }}.git
         $ git push -u origin --all
