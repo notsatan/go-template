@@ -159,6 +159,15 @@ have enabled the `linter` action
 Head over to the [GolangCI-Lint website][golangci-install] for installation
 instructions. And that's it. You should have your own project up and running by now :)
 
+### Developing the template
+
+To install the same pre-commit version used by this repository's CI, run:
+
+```sh
+python -m pip install pre-commit==4.7.0
+pre-commit install
+```
+
 ## :dart: What's Next
 
 Start playing around with the generated template :')
