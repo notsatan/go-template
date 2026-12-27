@@ -4,7 +4,7 @@ minimum_pre_commit_version: 4.7.0
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.0.1
+    rev: v6.0.0
     hooks:
       # Checkers
       - id: check-merge-conflict    # check for merge conflict string
