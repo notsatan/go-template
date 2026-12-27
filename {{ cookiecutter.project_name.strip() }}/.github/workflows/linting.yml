@@ -9,6 +9,7 @@ on:
     types: [ opened, reopened ]
 
 jobs:
+  {% if cookiecutter.use_precommit.lower() == 'y' -%}
   {% raw -%}
   pre-commit:
     runs-on: ubuntu-latest
@@ -19,6 +20,7 @@ jobs:
         python-version: '3.13'
     - run: python -m pip install pre-commit==4.7.0
     - uses: pre-commit/action@v3.0.0{% endraw %}
+{% endif %}
 
   golangci-lint:
     strategy:

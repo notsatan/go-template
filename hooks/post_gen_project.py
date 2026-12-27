@@ -95,8 +95,7 @@ def disable_github_features(*, force: bool = False):
 
 def remove_precommit():
     """
-    If pre-commit is not to be used, removes pre-commit configuration file, and the Github workflow
-    for the same
+    If pre-commit is not to be used, removes the pre-commit configuration file.
     """
 
     use_precommit: bool = bool("{{ cookiecutter.use_precommit }}".lower() == "y")
@@ -104,13 +103,8 @@ def remove_precommit():
         return
 
     config_file: str = os.path.join(CUR_DIR, ".pre-commit-config.yaml")
-    workflow: str = os.path.join(CUR_DIR, ".github", "workflows", "pre-commit.yml")
-
     if os.path.exists(config_file):
         os.remove(config_file)
-
-    if os.path.exists(workflow):
-        os.remove(workflow)
 
 
 def check_email_provided():
