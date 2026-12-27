@@ -269,13 +269,9 @@ be available with the next run of the CI pipeline.
 
 #### How to fix `ValueError: Attempt to enable Github-specific features when module path does not belong to github`?
 
-This error would be thrown when you chose to enable Github specific features, but, the
-Go module path you used does not match against Github. Currently, `go-template` uses
-the following regex expression to validate module paths
-
-```regex
-^github.com\/[a-zA-Z0-9\-]+\/[a-zA-Z0-9\-]+\/?$
-```
+This error is thrown when Github-specific features are enabled but the Go module path
+does not start with `github.com/<owner>/<repository>`. Repository names can contain
+periods, and module subpaths such as `/v2` are supported.
 
 This check is needed is to ensure the [`dependabot.yml`][dependabot-config-file] config
 will add the repository owner as a reviewer whenever dependabot raises a pull request

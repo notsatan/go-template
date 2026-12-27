@@ -10,8 +10,8 @@ def is_module_hosted_on_github():
     should belong to Github
     """
 
-    # Regex pattern to validate module name - might need some tweaks
-    pattern = r"^github.com\/[\w\-]+\/[\w\-]+\/?$"
+    # Check the GitHub host and repository while allowing Go module subpaths.
+    pattern = r"github\.com/[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+(?:/[^/\s]+)*/?"
 
     # If the user has not opted for Github-specific features, skip
     perform_check: bool = bool(
@@ -21,7 +21,7 @@ def is_module_hosted_on_github():
     if not perform_check:
         return
 
-    if not re.match(pattern, "{{ cookiecutter.go_module_path }}"):
+    if not re.fullmatch(pattern, "{{ cookiecutter.go_module_path }}"):
         raise ValueError(
             "Attempt to enable Github-specific features when module path does not "
             + "belong to github"
