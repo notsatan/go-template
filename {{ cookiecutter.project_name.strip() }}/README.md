@@ -396,7 +396,7 @@ The remaining labels can be created as needed!
 [pip-install]: https://pip.pypa.io/en/stable/installation
 [codecov-docs]: https://docs.codecov.com/docs#basic-usage
 [go-template-link]: https://github.com/notsatan/go-template
-[golangci-install]: https://golangci-lint.run/usage/install
+[golangci-install]: https://golangci-lint.run/docs/welcome/install/local/
 [cookiecutter-link]: https://github.com/cookiecutter/cookiecutter
 [release-drafter]: https://github.com/marketplace/actions/release-drafter
 [creating-secrets]: https://docs.github.com/en/actions/security-guides/encrypted-secrets#creating-encrypted-secrets-for-a-repository

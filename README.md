@@ -375,10 +375,10 @@ for more details.
 [codecov-docs]: https://docs.codecov.com/docs#basic-usage
 [codecov-yaml]: https://docs.codecov.com/docs/codecov-yaml
 [goreleaser-link]: https://github.com/goreleaser/goreleaser
-[golangci-install]: https://golangci-lint.run/usage/install
+[golangci-install]: https://golangci-lint.run/docs/welcome/install/local/
 [mkdocs-link]: https://github.com/squidfunk/mkdocs-material
 [cookiecutter-link]: https://github.com/cookiecutter/cookiecutter
-[golangci-configs]: https://golangci-lint.run/usage/configuration
+[golangci-configs]: https://golangci-lint.run/docs/configuration/file/
 [goimports-link]: https://pkg.go.dev/golang.org/x/tools/cmd/goimports
 [python-template]: https://github.com/TezRomacH/python-package-template
 [release-drafter]: https://github.com/marketplace/actions/release-drafter
