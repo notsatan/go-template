@@ -146,7 +146,7 @@ def print_final_instructions():
     overview of steps to push code to remote.
 
     1) Move to project directory, and initialize a git repository:
-        $ cd {{ cookiecutter.project_name.strip() }} && git init
+        $ cd "{{ cookiecutter.project_name.strip() }}" && git init
 
     2) Run codestyle:
         $ make codestyle
