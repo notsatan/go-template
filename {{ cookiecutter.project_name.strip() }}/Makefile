@@ -104,14 +104,14 @@ test-suite: lint test
 run: export production_mode=production
 run: export __BUILD_MODE__=production
 run:
-	go run main.go $(q)
+	go run . $(q)
 
 .PHONY: run-debug
 ## `run-debug`: Run `{{ cookiecutter.project_name.strip() }}` in debug mode
 run-debug: export debug_mode=debug
 run-debug: export __BUILD_MODE__=debug
 run-debug:
-	go run main.go $(q)
+	go run . $(q)
 
 
 .PHONY: docker-gen
