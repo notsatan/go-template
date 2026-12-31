@@ -154,7 +154,7 @@ def print_final_instructions():
     4) Run the complete test-suite:
         $ make test
 
-    7) Upload initial code to git:
+    5) Upload initial code to git:
         $ git add --all
         $ git commit -m "Initial commit!"
         $ git remote add origin https://{{ '/'.join(cookiecutter.go_module_path.strip('/').split('/')[:3]) if cookiecutter.go_module_path.strip('/').startswith('github.com/') else cookiecutter.go_module_path.strip('/') }}.git
