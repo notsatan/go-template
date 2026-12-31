@@ -45,8 +45,8 @@ template: |
   ---
 
 footer: |
-  Current Release: [$RESOLVED_VERSION](../tag/$RESOLVED_VERSION)
+  Current Release: [$RESOLVED_VERSION](../tag/v$RESOLVED_VERSION)
   Previous Release: [$PREVIOUS_TAG](../tag/$PREVIOUS_TAG)
 
-  [Detailed comparison](../../compare/$PREVIOUS_TAG...$RESOLVED_VERSION)
+  [Detailed comparison](../../compare/$PREVIOUS_TAG...v$RESOLVED_VERSION)
 {%+ endraw -%}
