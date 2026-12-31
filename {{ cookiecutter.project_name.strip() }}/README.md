@@ -173,7 +173,6 @@ In simpler terms, running the test-suite is a combination of running [linters](#
 and [all tests](#running-tests) one after the other!
 <br>
 
-
 ## Additional Resources
 
 ### Makefile help

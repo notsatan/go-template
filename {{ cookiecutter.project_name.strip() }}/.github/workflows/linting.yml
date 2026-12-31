@@ -2,11 +2,21 @@ name: Linter
 
 on:
   workflow_dispatch:
+    inputs:
+      pr_number:
+        description: 'PR to run against'
+        required: false
+        type: string
+      commit_sha:
+        description: 'Full commit SHA to check'
+        required: false
+        type: string
   push:
     branches:
-      - '**'
-  pull_request:
-    types: [ opened, reopened ]
+      - {{ cookiecutter.base_branch.strip() }}
+
+permissions:
+  contents: read
 
 jobs:
   {% if cookiecutter.use_precommit.lower() == 'y' -%}
@@ -15,6 +25,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
+      with:
+        ref: ${{ inputs.pr_number && format('refs/pull/{0}/merge', inputs.pr_number) || inputs.commit_sha || github.ref }}
+        persist-credentials: false
     - uses: actions/setup-python@v7
       with:
         python-version: '3.13'
@@ -33,6 +46,9 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+        with:
+          ref: {% raw %}${{ inputs.pr_number && format('refs/pull/{0}/merge', inputs.pr_number) || inputs.commit_sha || github.ref }}{% endraw %}
+          persist-credentials: false
 {% raw %}
       - name: Setup Go
         uses: actions/setup-go@v7

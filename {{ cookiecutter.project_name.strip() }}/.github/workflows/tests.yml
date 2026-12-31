@@ -2,11 +2,21 @@ name: CI
 
 on:
   workflow_dispatch:
+    inputs:
+      pr_number:
+        description: 'PR to run against'
+        required: false
+        type: string
+      commit_sha:
+        description: 'Commit SHA to check'
+        required: false
+        type: string
   push:
     branches:
-      - '**'
-  pull_request:
-    types: [ opened, reopened ]
+      - {{ cookiecutter.base_branch.strip() }}
+
+permissions:
+  contents: read
 
 jobs:
   tests:
@@ -20,6 +30,24 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+        with:
+          ref: {% raw %}${{ inputs.pr_number && format('refs/pull/{0}/merge', inputs.pr_number) || inputs.commit_sha || github.ref }}{% endraw %}
+          fetch-depth: 2
+          persist-credentials: false
+
+{% if cookiecutter.use_codecov.lower() == 'y' %}
+{% raw %}
+      - name: Identify coverage commit
+        id: coverage-commit
+        env:
+          PR_NUMBER: ${{ inputs.pr_number }}
+        run: |
+          if [ -n "$PR_NUMBER" ]; then
+            echo "sha=$(git rev-parse HEAD^2)" >> "$GITHUB_OUTPUT"
+          else
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          fi
+{% endraw %}{% endif %}
 
       - name: Setup Go
         uses: actions/setup-go@v7
@@ -40,6 +68,8 @@ jobs:
         uses: codecov/codecov-action@v3
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
+          override_commit: ${{ steps.coverage-commit.outputs.sha }}
+          override_pr: ${{ inputs.pr_number }}
           file: ./coverage.txt
           flags: unittests
           name: {% endraw %}{{ cookiecutter.project_name.strip() }}{% raw %} [${{ matrix.go-version }}]

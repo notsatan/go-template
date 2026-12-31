@@ -2,6 +2,15 @@ name: Release Drafter
 
 on:
   workflow_dispatch:
+    inputs:
+      pr_number:
+        description: 'PR to run against'
+        required: false
+        type: string
+      commit_sha:
+        description: 'Full commit SHA to use'
+        required: false
+        type: string
   pull_request:
     branches:
       - {{ cookiecutter.base_branch.strip() }}
@@ -16,3 +25,6 @@ jobs:
     steps:
       # Drafts release notes as pull requests are merged into the base branch.
       - uses: release-drafter/release-drafter@v8
+        with:
+          config-name: {% raw %}${{ inputs.pr_number && format('release-drafter.yml@refs/pull/{0}/merge', inputs.pr_number) || inputs.commit_sha && format('release-drafter.yml@{0}', inputs.commit_sha) || 'release-drafter.yml' }}{% endraw %}
+          commitish: {% raw %}${{ inputs.pr_number && format('refs/pull/{0}/merge', inputs.pr_number) || inputs.commit_sha || '' }}{% endraw %}
