@@ -14,8 +14,8 @@ jobs:
   pre-commit:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v7.0.1
-    - uses: actions/setup-python@v7.1.0
+    - uses: actions/checkout@v7
+    - uses: actions/setup-python@v7
       with:
         python-version: '3.13'
     - run: python -m pip install pre-commit==4.7.0
@@ -32,10 +32,10 @@ jobs:
 {% endraw %}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@v7
 {% raw %}
       - name: Setup Go
-        uses: actions/setup-go@v7.1.0
+        uses: actions/setup-go@v7
         with:
           go-version: ${{ matrix.go-version }}
 {% endraw %}
