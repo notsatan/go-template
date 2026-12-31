@@ -136,6 +136,8 @@ values, and what they are used for
 | `go_version`               | First option in [cookiecutter.json](./cookiecutter.json) | Go version used for the generated module, CI, and Docker images.                                                                                                                     |
 | `license`                  | `MIT`                   | The license you want to use in the generated project. One of `MIT`, `BSD-3`, `GNU GPL v3.0` and `Apache Software License 2.0`                                                                         |
 
+Spaces in project names can cause issues with default Go module paths and Docker image names.
+
 All values entered while setting up the Cookiecutter template will be saved in
 `cookiecutter-config-file.yml`, you can refer to them in the generated project :wink:
 

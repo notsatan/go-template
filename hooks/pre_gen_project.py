@@ -3,6 +3,11 @@ import re
 from sys import exit
 from typing import Callable, List, Any, Optional
 
+if " " in "{{ cookiecutter.project_name }}":
+    print(
+        "Warning: spaces in the project name can affect default Go module paths and Docker image names."
+    )
+
 
 def is_module_hosted_on_github():
     """
