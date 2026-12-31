@@ -37,3 +37,14 @@ repos:
     rev: 3.0.0
     hooks:
       - id: git-check     # check for git conflict markers and whitespace errors - uses git internally
+
+  # Optional: check module files without modifying them. May need internet access
+  # to download dependencies, so this hook is disabled by default.
+  # - repo: local
+  #   hooks:
+  #     - id: go-mod-tidy
+  #       name: Check go mod tidy
+  #       entry: go mod tidy -diff
+  #       language: system
+  #       pass_filenames: false
+  #       files: '(^|/)(go\.mod|go\.sum)$|\.go$'
