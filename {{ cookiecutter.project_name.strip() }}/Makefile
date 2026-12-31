@@ -36,9 +36,9 @@ help: Makefile
 ## `local-setup`: Setup development environment locally
 local-setup:
 	echo "  >  Ensuring directory is a git repository"
-	git init &> /dev/null
+	git init > /dev/null
 	echo "  >  Installing pre-commit"
-	pip install --upgrade pre-commit &> /dev/null
+	pip install pre-commit==4.7.0 > /dev/null
 	pre-commit install
 {%- endif +%}
 
@@ -56,6 +56,7 @@ install:
 ## :
 ## `codestyle`: Run code formatter(s)
 codestyle:
+	go fix ./...
 	golangci-lint run --fix
 
 
@@ -68,32 +69,25 @@ lint:
 # No `help` message for this command - designed to be consumed internally
 .PHONY: --test-runner
 --test-runner:
-	go test ./... -race -covermode=atomic -coverprofile=./coverage/coverage.txt
+	mkdir -p coverage
+	go test ./... $(GO_TEST_FLAGS) -race -covermode=atomic -coverprofile=./coverage/coverage.txt
 	go tool cover -html=./coverage/coverage.txt -o ./coverage/coverage.html
 
 
 .PHONY: test
 ## :
 ## `test`: Run all tests
-test: export TEST_MODE=complete
 test: --test-runner
 
 
 .PHONY: fast-tests
-## `fast-tests`: Selectively run fast tests
-fast-tests: export TEST_MODE=fast
+## `fast-tests`: Run tests in short mode
+fast-tests: GO_TEST_FLAGS=-short
 fast-tests: --test-runner
-
-
-.PHONY: slow-tests
-## `slow-tests`: Selectively run slow tests
-slow-tests: export TEST_MODE=slow
-slow-tests: --test-runner
 
 
 .PHONY: test-suite
 ## `test-suite`: Check code style, run linters and ALL tests
-test-suite: export TEST_MODE=complete
 test-suite: lint test
 
 
@@ -103,14 +97,14 @@ test-suite: lint test
 run: export production_mode=production
 run: export __BUILD_MODE__=production
 run:
-	go run main.go $(q)
+	go run . $(q)
 
 .PHONY: run-debug
 ## `run-debug`: Run `{{ cookiecutter.project_name.strip() }}` in debug mode
 run-debug: export debug_mode=debug
 run-debug: export __BUILD_MODE__=debug
 run-debug:
-	go run main.go $(q)
+	go run . $(q)
 
 
 .PHONY: docker-gen

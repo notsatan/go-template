@@ -3,7 +3,7 @@
 .idea/**
 
 # Mac only
-.DS_Store/**
+.DS_Store
 
 # Ignore directories containing binaries generated and other stuff
 tmp/**
@@ -13,7 +13,6 @@ coverage/**
 # Directories require atleast one file to be tracked by git.
 !tmp/.gitkeep
 !bin/.gitkeep
-!coverage/.gitkeep
 
 # Ignore config files from project root, keeping sample config files
 /configs**

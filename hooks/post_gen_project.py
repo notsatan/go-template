@@ -12,10 +12,7 @@ CUR_DIR = Path.cwd().absolute()
 
 
 # List of temporary directories, each directory will also contain an empty `.gitignore` file
-temp_directories: List[str] = [
-    "bin",
-    "coverage",
-]
+temp_directories: List[str] = ["bin"]
 
 
 def license_generator():
@@ -95,8 +92,7 @@ def disable_github_features(*, force: bool = False):
 
 def remove_precommit():
     """
-    If pre-commit is not to be used, removes pre-commit configuration file, and the Github workflow
-    for the same
+    If pre-commit is not to be used, removes the pre-commit configuration file.
     """
 
     use_precommit: bool = bool("{{ cookiecutter.use_precommit }}".lower() == "y")
@@ -104,13 +100,8 @@ def remove_precommit():
         return
 
     config_file: str = os.path.join(CUR_DIR, ".pre-commit-config.yaml")
-    workflow: str = os.path.join(CUR_DIR, ".github", "workflows", "pre-commit.yml")
-
     if os.path.exists(config_file):
         os.remove(config_file)
-
-    if os.path.exists(workflow):
-        os.remove(workflow)
 
 
 def check_email_provided():
@@ -152,7 +143,7 @@ def print_final_instructions():
     overview of steps to push code to remote.
 
     1) Move to project directory, and initialize a git repository:
-        $ cd {{ cookiecutter.project_name.strip() }} && git init
+        $ cd "{{ cookiecutter.project_name.strip() }}" && git init
 
     2) Run codestyle:
         $ make codestyle
@@ -163,10 +154,10 @@ def print_final_instructions():
     4) Run the complete test-suite:
         $ make test
 
-    7) Upload initial code to git:
-        $ git add -a
+    5) Upload initial code to git:
+        $ git add --all
         $ git commit -m "Initial commit!"
-        $ git remote add origin https://{{ cookiecutter.go_module_path.strip('/') }}.git
+        $ git remote add origin https://{{ '/'.join(cookiecutter.go_module_path.strip('/').split('/')[:3]) if cookiecutter.go_module_path.strip('/').startswith('github.com/') else cookiecutter.go_module_path.strip('/') }}.git
         $ git push -u origin --all
 
     If you have any suggestions, or encounter any issue, please raise an issue;

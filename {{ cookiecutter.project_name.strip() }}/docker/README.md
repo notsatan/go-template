@@ -94,7 +94,7 @@ Similar to `docker-gen`, you can modify the name/version for the final image usi
 environment variables `IMAGE` and `VERSION`. The previous command is the same as
 
 ```bash
-make docker-debug IMAGE={{ cookiecutter.project_name.strip() }}-debug VERSION=latest
+make docker-debug IMAGE={{ cookiecutter.project_name.strip() }} VERSION=latest
 ```
 
 > P.S. Notice that for the sake of clarity, debug images will **always** have their

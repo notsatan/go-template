@@ -14,4 +14,28 @@ updates:
     # Check for updates to dependencies once a week - Saturday
     schedule:
       interval: "weekly"
-      day: "saturday"{% endif %}
+      day: "saturday"
+    open-pull-requests-limit: 1
+    groups:
+      go-dependencies:
+        patterns: ["*"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "saturday"
+    open-pull-requests-limit: 1
+    groups:
+      github-actions:
+        patterns: ["*"]{% if cookiecutter.use_precommit.lower() == 'y' %}
+
+  - package-ecosystem: "pre-commit"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "saturday"
+    open-pull-requests-limit: 1
+    groups:
+      pre-commit:
+        patterns: ["*"]{% endif %}{% endif %}

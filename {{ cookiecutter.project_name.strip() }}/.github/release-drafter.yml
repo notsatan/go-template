@@ -28,7 +28,7 @@ categories:
   - title: ":robot: CI/CD and Pipelines"
     labels: [build, ci, pipeline]
 
-change-template: '- $TITLE — @$AUTHOR (#$NUMBER)'
+change-template: '- $CHANGE_TITLE — @$CHANGE_AUTHOR ($CHANGE_REFERENCE)'
 change-title-escapes: '\<*_&' # You can add # and @ to disable mentions, and add ` to disable code blocks.
 version-resolver:
   minor:
@@ -45,8 +45,8 @@ template: |
   ---
 
 footer: |
-  Current Release: [$RESOLVED_VERSION](../tag/$RESOLVED_VERSION)
+  Current Release: [$RESOLVED_VERSION](../tag/v$RESOLVED_VERSION)
   Previous Release: [$PREVIOUS_TAG](../tag/$PREVIOUS_TAG)
 
-  [Detailed comparison](../../compare/$PREVIOUS_TAG...$RESOLVED_VERSION)
+  [Detailed comparison](../../compare/$PREVIOUS_TAG...v$RESOLVED_VERSION)
 {%+ endraw -%}

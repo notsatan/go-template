@@ -42,11 +42,11 @@ func TestFirst(t *testing.T) {
 	resetEnv()
 	dirtyCheck(t, firstCheck(), false) // no variable should be detected
 
-	os.Setenv(envProd, "production")
+	t.Setenv(envProd, "production")
 	dirtyCheck(t, firstCheck(), true) // detect `production` mode
 
 	resetEnv()
-	os.Setenv(envDebug, "debug")
+	t.Setenv(envDebug, "debug")
 	dirtyCheck(t, firstCheck(), true) // detect `debug` mode
 }
 
@@ -55,10 +55,10 @@ func TestSecond(t *testing.T) {
 	dirtyCheck(t, secondCheck(), false) // no variable should be detected
 
 	resetEnv()
-	os.Setenv(envBuild, "production")
+	t.Setenv(envBuild, "production")
 	dirtyCheck(t, secondCheck(), true) // detect `production` mode!
 
 	resetEnv()
-	os.Setenv(envBuild, "debug")
+	t.Setenv(envBuild, "debug")
 	dirtyCheck(t, secondCheck(), true) // detect `debug` mode!
 }

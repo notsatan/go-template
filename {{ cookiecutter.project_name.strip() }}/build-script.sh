@@ -1,7 +1,9 @@
 #!/bin/bash
 
-# This script will generate binaries for the multiple OS/architectures, and a file
-# containing SHA256 checksums for the binaries
+set -e
+
+# This script generates binaries for multiple OS/architectures, compresses them when
+# tools are available, and writes SHA256 checksums for the resulting files.
 
 # Directory where the binaries will be generated - created if does not exist
 bin_path="./bin"
@@ -76,22 +78,7 @@ env GOOS=darwin GOARCH=arm64 go build -o "${full_path}darwin_arm64"
 echo -e ": Done"
 
 echo -e "\nBinaries Generated Successfully!"
-echo -ne "\nGenerating Checksums"
-
-# Iterate through each file in output directory matching the pattern
-flag=true
-for file in "${full_path}"**; do
-  if [[ "${flag}" == true ]]; then
-    # Overwrite the file with this line
-    sha256sum "$file" >"${checksums}"
-    flag=false # mark flag as off
-  else
-    sha256sum "$file" >>"${checksums}"
-  fi
-done
-
-echo -e ": Done"
-echo -ne "Archiving Binaries"
+echo -ne "\nArchiving Binaries"
 
 cd "${bin_path}" || exit # Exit if `cd` fails
 
@@ -123,8 +110,10 @@ else
   done
 fi
 
-# Add these checksums to the text file as well
-echo "" >>"${checksums}" # append new line
+# Replace checksums from previous builds with checksums for the current files.
+echo -e ": Done"
+echo -ne "Generating Checksums"
+: >"${checksums}"
 for file in "${file_name}"**; do
   sha256sum "$file" >>"${checksums}"
 done

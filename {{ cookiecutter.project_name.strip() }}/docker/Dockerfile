@@ -8,11 +8,9 @@
 # depending on the build type needed
 ARG final_image=scratch
 
-# Can optionally use the Alpine Go image as the base - in general, images built on
-# Apline are slimmer, but the variant is not officially support and is highly
-# experimental - checkout https://github.com/golang/go/issues/19938 for details.
-# Uncomment the line below to switch to the Alpine image as base (and comment the
-# out the current base)
+# The official Go image also has Alpine variants. Check compatibility with your
+# dependencies before switching the builder image.
+# Uncomment the line below and comment out the current base to use Alpine.
 #
 #           FROM golang:{{ cookiecutter.go_version }}-alpine as builder
 FROM golang:{{ cookiecutter.go_version }} as builder

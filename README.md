@@ -8,7 +8,7 @@
 [![No Dependencies](https://img.shields.io/badge/Dependencies-None-green?style=for-the-badge&logo=dependabot)][gomod-file]
 [![MIT License](https://img.shields.io/github/license/notsatan/go-template?color=red&style=for-the-badge)][project-license]
 [![Pre-Commit Enabled](https://img.shields.io/badge/Pre--Commit-Enabled-blue?style=for-the-badge&logo=pre-commit)][project-precommit]
-[![Go v1.19+](https://img.shields.io/badge/Go-%20v1.19+-black?style=for-the-badge&logo=go)][go-releases]
+[![Go v1.26+](https://img.shields.io/badge/Go-%20v1.26+-black?style=for-the-badge&logo=go)][go-releases]
 [![Makefile Included](https://img.shields.io/badge/Makefile-Supported%20🚀-red?style=for-the-badge&logo=probot)][makefile-file]
 
 A bleeding-edge Go project generator for your next project :wink:
@@ -37,7 +37,7 @@ you started with the essentials you'll need for your next Go project ;)
 
 ### Development
 
- - Supports Go `v1.19`, `v1.20` and `v1.21`
+ - Supports Go `v1.26` and `v1.27`
  - Automated code formatting with [gofmt][gofmt-link] and [gofumpt][gofumpt-link]
  - Sort imports with [goimports][goimports-link] and [gci][gci-link]
  - Ready to use [pre-commit][precommit-link] setup, complete with a ton of hooks
@@ -87,7 +87,8 @@ you started with the essentials you'll need for your next Go project ;)
 ### Installation
 
 To start using the template, install the latest version of
-[`Cookiecutter`][cookiecutter-docs] (make sure you have Python and `pip` installed)
+[`Cookiecutter`][cookiecutter-docs]. Cookiecutter 2.7 requires Python 3.10 or newer
+and `pip`.
 
 ```sh
 pip install -U cookiecutter
@@ -132,8 +133,10 @@ values, and what they are used for
 | `private_project`          | **n**                   | Yes or No (`y` or `n`). Inquires if the project repository generated will be publicly accessible, or private. [Why is this needed?](#why-do-i-need-to-inform-if-the-generated-project-will-be-public) |
 | `use_codecov`              | **y**                   | Yes or No (`y` or `n`). Decides if [Codecov](http://codecov.com) is to be used in the project or not. Checkout [Setting up codecov](#how-to-integrate-codecov-for-automated-code-analysis)            |
 | `use_precommit`            | **y**                   | Yes or No (`y` or `n`). Decides if [*pre-commit*](https://pre-commit.com) configs should be included with the generated templates                                                                     |
-| `go_version`               | `1.17`                  | The version of Go to use in the project. Can be either `1.16`, `1.17` or `1.18`                                                                                                                       |
+| `go_version`               | First option in [cookiecutter.json](./cookiecutter.json) | Go version used for the generated module, CI, and Docker images.                                                                                                                     |
 | `license`                  | `MIT`                   | The license you want to use in the generated project. One of `MIT`, `BSD-3`, `GNU GPL v3.0` and `Apache Software License 2.0`                                                                         |
+
+Spaces in project names can cause issues with default Go module paths and Docker image names.
 
 All values entered while setting up the Cookiecutter template will be saved in
 `cookiecutter-config-file.yml`, you can refer to them in the generated project :wink:
@@ -151,13 +154,22 @@ make local-setup
 
 Once the Makefile command is done with the setup, be sure to install
 [GolangCI-Lint][golangci-install] (this won't be handled by the Makefile command).
-GolangCI is used to run a bunch of linters on your code, when integrated with the
-pre-commit config file, this would ensure multiple linters are automatically run on
-your codebase with every commit - and optionally every push to the `remote` if you
-have enabled the `linter` action
+GolangCI-Lint runs through `make lint` and the generated linter workflow when Github
+features are enabled. The pre-commit hooks perform the file checks listed in the
+generated project's README.
 
 Head over to the [GolangCI-Lint website][golangci-install] for installation
 instructions. And that's it. You should have your own project up and running by now :)
+
+### Developing the template
+
+To install the same pre-commit version used by this repository's CI, use Python 3.11
+or newer and run:
+
+```sh
+python -m pip install pre-commit==4.7.0
+pre-commit install
+```
 
 ## :dart: What's Next
 
@@ -260,13 +272,9 @@ be available with the next run of the CI pipeline.
 
 #### How to fix `ValueError: Attempt to enable Github-specific features when module path does not belong to github`?
 
-This error would be thrown when you chose to enable Github specific features, but, the
-Go module path you used does not match against Github. Currently, `go-template` uses
-the following regex expression to validate module paths
-
-```regex
-^github.com\/[a-zA-Z0-9\-]+\/[a-zA-Z0-9\-]+\/?$
-```
+This error is thrown when Github-specific features are enabled but the Go module path
+does not start with `github.com/<owner>/<repository>`. Repository names can contain
+periods, and module subpaths such as `/v2` are supported.
 
 This check is needed is to ensure the [`dependabot.yml`][dependabot-config-file] config
 will add the repository owner as a reviewer whenever dependabot raises a pull request
@@ -369,10 +377,10 @@ for more details.
 [codecov-docs]: https://docs.codecov.com/docs#basic-usage
 [codecov-yaml]: https://docs.codecov.com/docs/codecov-yaml
 [goreleaser-link]: https://github.com/goreleaser/goreleaser
-[golangci-install]: https://golangci-lint.run/usage/install
+[golangci-install]: https://golangci-lint.run/docs/welcome/install/local/
 [mkdocs-link]: https://github.com/squidfunk/mkdocs-material
 [cookiecutter-link]: https://github.com/cookiecutter/cookiecutter
-[golangci-configs]: https://golangci-lint.run/usage/configuration
+[golangci-configs]: https://golangci-lint.run/docs/configuration/file/
 [goimports-link]: https://pkg.go.dev/golang.org/x/tools/cmd/goimports
 [python-template]: https://github.com/TezRomacH/python-package-template
 [release-drafter]: https://github.com/marketplace/actions/release-drafter
