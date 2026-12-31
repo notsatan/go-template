@@ -124,6 +124,10 @@ formatters, use the Makefile command
 make codestyle
 ```
 
+This runs `go fix ./...` to apply Go's suggested source updates, then runs
+golangci-lint to format code and apply available lint fixes. Both commands can
+modify source files; review the changes before committing them.
+
 ### Using Code Linters
 
 Linters are tools that analyze source code for possible errors. This includes typos,
@@ -189,7 +193,7 @@ and [all tests](#running-tests) one after the other!
 |  `local-setup` 	| Setup development environment locally                                   	|  python, pip  	|
 {% endif -%}
 |    `install`   	| Fetch project dependencies                                              	|       NA      	|
-|   `codestyle`  	| Run code-formatters                                                     	| golangci-lint 	|
+|   `codestyle`  	| Modernize and format code, applying available lint fixes                	| golangci-lint 	|
 |     `lint`     	| Check codestyle and run linters                                         	| golangci-lint 	|
 |     `test`     	| Run **all** tests                                                       	|       NA      	|
 |  `fast-tests`  	| Selectively run *fast* tests                                            	|       NA      	|
