@@ -54,7 +54,7 @@ install:
 
 .PHONY: codestyle
 ## :
-## `codestyle`: Modernize, format and apply available lint fixes
+## `codestyle`: Run code formatter(s)
 codestyle:
 	go fix ./...
 	golangci-lint run --fix
