@@ -65,14 +65,13 @@ jobs:
 
       # Generate a Codecov report
       - name: Upload coverage report
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           override_commit: ${{ steps.coverage-commit.outputs.sha }}
           override_pr: ${{ inputs.pr_number }}
-          file: ./coverage.txt
+          files: ./coverage.txt
           flags: unittests
           name: {% endraw %}{{ cookiecutter.project_name.strip() }}{% raw %} [${{ matrix.go-version }}]
           fail_ci_if_error: true
-          path_to_write_report: ./coverage/codecov_report.gz
           verbose: true{% endraw %}{% endif %}
