@@ -56,10 +56,10 @@ jobs:
           go-version: ${{ matrix.go-version }}
 {% endraw %}
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@v3
+        uses: golangci/golangci-lint-action@v10
         with:
           # Must be specified without patch version: we always use the latest patch version.
-          version: v1.55
+          version: v2.16
 
           # Optional: golangci-lint command line arguments.
           args: "--timeout 3m"  # --issues-exit-code=0
