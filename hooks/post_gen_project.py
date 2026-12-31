@@ -12,10 +12,7 @@ CUR_DIR = Path.cwd().absolute()
 
 
 # List of temporary directories, each directory will also contain an empty `.gitignore` file
-temp_directories: List[str] = [
-    "bin",
-    "coverage",
-]
+temp_directories: List[str] = ["bin"]
 
 
 def license_generator():
