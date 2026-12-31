@@ -151,10 +151,9 @@ make local-setup
 
 Once the Makefile command is done with the setup, be sure to install
 [GolangCI-Lint][golangci-install] (this won't be handled by the Makefile command).
-GolangCI is used to run a bunch of linters on your code, when integrated with the
-pre-commit config file, this would ensure multiple linters are automatically run on
-your codebase with every commit - and optionally every push to the `remote` if you
-have enabled the `linter` action
+GolangCI-Lint runs through `make lint` and the generated linter workflow when Github
+features are enabled. The pre-commit hooks perform the file checks listed in the
+generated project's README.
 
 Head over to the [GolangCI-Lint website][golangci-install] for installation
 instructions. And that's it. You should have your own project up and running by now :)

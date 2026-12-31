@@ -82,13 +82,11 @@ would be automatically run every time you use the `git commit` command.
 The pre-commit hooks used by `{{ cookiecutter.project_name.strip() }}` are located within the
 [`.pre-commit-config.yml`][precommit-config] file. These hooks are configured to run;
 
- - Series of basic checks (JSON, YAML, XML file schema validation)
+ - Syntax checks for JSON, YAML, and XML files
  - Checks for merge conflicts, and possible leaks of private keys
  - File formatters - whitespace trimming, end-of-file fixers
  - Checks for executable scripts
  - JSON formatters
- - Code Formatters
- - Test-suite
 
 To install pre-commit, simply use the Makefile command
 
