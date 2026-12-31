@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -e
+
 # This script will generate binaries for the multiple OS/architectures, and a file
 # containing SHA256 checksums for the binaries
 
