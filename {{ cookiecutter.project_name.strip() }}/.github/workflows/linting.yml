@@ -35,7 +35,7 @@ jobs:
         uses: actions/checkout@v7.0.1
 {% raw %}
       - name: Setup Go
-        uses: actions/setup-go@v3
+        uses: actions/setup-go@v7.1.0
         with:
           go-version: ${{ matrix.go-version }}
 {% endraw %}
