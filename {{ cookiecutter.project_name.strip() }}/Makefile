@@ -70,32 +70,24 @@ lint:
 .PHONY: --test-runner
 --test-runner:
 	mkdir -p coverage
-	go test ./... -race -covermode=atomic -coverprofile=./coverage/coverage.txt
+	go test ./... $(GO_TEST_FLAGS) -race -covermode=atomic -coverprofile=./coverage/coverage.txt
 	go tool cover -html=./coverage/coverage.txt -o ./coverage/coverage.html
 
 
 .PHONY: test
 ## :
 ## `test`: Run all tests
-test: export TEST_MODE=complete
 test: --test-runner
 
 
 .PHONY: fast-tests
-## `fast-tests`: Selectively run fast tests
-fast-tests: export TEST_MODE=fast
+## `fast-tests`: Run tests in short mode
+fast-tests: GO_TEST_FLAGS=-short
 fast-tests: --test-runner
-
-
-.PHONY: slow-tests
-## `slow-tests`: Selectively run slow tests
-slow-tests: export TEST_MODE=slow
-slow-tests: --test-runner
 
 
 .PHONY: test-suite
 ## `test-suite`: Check code style, run linters and ALL tests
-test-suite: export TEST_MODE=complete
 test-suite: lint test
 
 

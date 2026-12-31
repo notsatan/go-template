@@ -138,21 +138,14 @@ make lint
 
 ### Running Tests
 
-Tests in `{{ cookiecutter.project_name.strip() }}` are classified as *fast* and *slow* - depending
-on how quick they are to execute.
-
-To selectively run tests from either test group, use the Makefile command
+Run tests in short mode with
 
 ```sh
-make fast-test
-
-OR
-
-make slow-test
+make fast-tests
 ```
 
-Alternatively, to run the complete test-suite -- i.e. *fast* and *slow* tests at one
-go, use the command
+Tests that check `testing.Short()` can skip slow work in this mode. To run all tests,
+use
 
 ```sh
 make test
@@ -192,8 +185,7 @@ and [all tests](#running-tests) one after the other!
 |   `codestyle`  	| Run code-formatters                                                     	| golangci-lint 	|
 |     `lint`     	| Check codestyle and run linters                                         	| golangci-lint 	|
 |     `test`     	| Run **all** tests                                                       	|       NA      	|
-|  `fast-tests`  	| Selectively run *fast* tests                                            	|       NA      	|
-|  `slow-tests`  	| Selectively run *slow* tests                                            	|       NA      	|
+|  `fast-tests`  	| Run tests in short mode                                                 	|       NA      	|
 |  `test-suite`  	| Check codestyle, run linters and **all** tests                        	| golangci-lint 	|
 |      `run`     	| Run *{{ cookiecutter.project_name.strip().strip() }}*                           	|       NA      	|
 |  `docker-gen`  	| Create production docker image for *{{ cookiecutter.project_name.strip().strip() }}* 	|     docker    	|
