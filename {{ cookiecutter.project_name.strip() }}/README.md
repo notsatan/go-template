@@ -94,8 +94,8 @@ To install pre-commit, simply use the Makefile command
 make local-setup
 ```
 
-**Note**: To install (and use) `pre-commit`, make sure you have the latest stable
-versions of [Python][python-install] and [pip][pip-install] installed!
+**Note**: pre-commit 4.7.0 requires [Python][python-install] 3.11 or newer and
+[pip][pip-install].
 
 The Makefile command will install *pre-commit* on your PC, and attach it to git
 hooks -- ensuring pre-commit checks are run every time you use the `git commit` command!

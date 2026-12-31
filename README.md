@@ -87,7 +87,8 @@ you started with the essentials you'll need for your next Go project ;)
 ### Installation
 
 To start using the template, install the latest version of
-[`Cookiecutter`][cookiecutter-docs] (make sure you have Python and `pip` installed)
+[`Cookiecutter`][cookiecutter-docs]. Cookiecutter 2.7 requires Python 3.10 or newer
+and `pip`.
 
 ```sh
 pip install -U cookiecutter
@@ -160,7 +161,8 @@ instructions. And that's it. You should have your own project up and running by 
 
 ### Developing the template
 
-To install the same pre-commit version used by this repository's CI, run:
+To install the same pre-commit version used by this repository's CI, use Python 3.11
+or newer and run:
 
 ```sh
 python -m pip install pre-commit==4.7.0
