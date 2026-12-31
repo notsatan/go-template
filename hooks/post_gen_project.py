@@ -160,7 +160,7 @@ def print_final_instructions():
     7) Upload initial code to git:
         $ git add --all
         $ git commit -m "Initial commit!"
-        $ git remote add origin https://{{ cookiecutter.go_module_path.strip('/') }}.git
+        $ git remote add origin https://{{ '/'.join(cookiecutter.go_module_path.strip('/').split('/')[:3]) if cookiecutter.go_module_path.strip('/').startswith('github.com/') else cookiecutter.go_module_path.strip('/') }}.git
         $ git push -u origin --all
 
     If you have any suggestions, or encounter any issue, please raise an issue;
