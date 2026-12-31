@@ -19,7 +19,7 @@ jobs:
       with:
         python-version: '3.13'
     - run: python -m pip install pre-commit==4.7.0
-    - uses: pre-commit/action@v3.0.0{% endraw %}
+    - uses: pre-commit/action@v3.0.1{% endraw %}
 {% endif %}
 
   golangci-lint:
