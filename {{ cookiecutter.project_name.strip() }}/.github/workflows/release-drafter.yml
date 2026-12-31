@@ -10,10 +10,9 @@ on:
 jobs:
   release-drafter:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: read
     steps:
-      # Drafts release notes as Pull Requests are merged into "master"
-      - uses: release-drafter/release-drafter@v5
-        env:
-{%- raw %}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-{%- endraw %}
+      # Drafts release notes as pull requests are merged into the base branch.
+      - uses: release-drafter/release-drafter@v8
